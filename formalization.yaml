@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Integral Domains with Prescribed Maximal Comaximal Division-Chain Length (MathOverflow 390312)"
+  description: >-
+    Unconditional Lean 4 affirmative resolution of MathOverflow question 390312
+    (posed by Pace P. Nielsen, April 2021, motivated by joint work with Dinesh
+    Khurana and Xavier Mary on idempotent chains and bounded generation of SL_2),
+    with companion AMS LaTeX paper in paper/mathoverflow_390312.tex. Proves
+    uniformly across every universe level Type u that for every integer n >= 1
+    (and in particular every n > 5) there exists a commutative integral domain R
+    in which every comaximal pair (a, b) admits a terminating division chain of
+    length at most n (and of strict exact length n whenever b != 0), while some
+    comaximal pair admits no terminating division chain of strictly smaller
+    length; for every n >= 3 the domain is constructed as an iterated countable
+    directed colimit of universal chain extensions over Q[X] with unit group Q^x.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.AC", "math.RA"]
+  msc2020: ["13F07", "13G05", "13B25", "19B14", "20G35"]
+
+sources:
+  - title: "Integral Domains with Prescribed Maximal Comaximal Division-Chain Length"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_390312.tex"
+    relationship: "other"
+    note: "Original universal chain-extension construction, length-lowering specialization and 2x2 matrix block-collapse non-shortening proof, iterated countable colimit, strict exact-length strengthening for all n >= 1, and universe-polymorphic Lean 4 formalization presented with standalone AMS LaTeX paper (paper/mathoverflow_390312.tex, paper/mathoverflow_390312.pdf)."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Rings with terminating division chains of a given length"
+    contributors:
+      - name: "Pace P. Nielsen"
+        role: "problem-proposer"
+    id: "https://mathoverflow.net/questions/390312"
+    type: "web post"
+    location: "https://mathoverflow.net/questions/390312"
+    relationship: "background"
+    note: "MathOverflow question 390312 (April 2021) asking whether for every integer n > 5 there exists an integral domain in which every comaximal pair has a terminating division chain of length at most n while some comaximal pair has no terminating division chain of smaller length."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+  - title: "Idempotent chains and bounded generation of SL_2"
+    authors:
+      - "Dinesh Khurana"
+      - "Xavier Mary"
+      - "Pace P. Nielsen"
+    type: "paper"
+    location: "Journal of Pure and Applied Algebra 227 (2023), no. 12, Paper No. 107427"
+    relationship: "background"
+    note: "Connects bounded-length division chains of unimodular pairs to idempotent chains in 2x2 matrix rings, motivating MathOverflow question 390312."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On the construction of division chains in algebraic number rings, with applications to SL_2"
+    authors:
+      - "George Cooke"
+      - "Peter J. Weinberger"
+    type: "paper"
+    location: "Communications in Algebra 3 (1975), no. 6, 481-524"
+    relationship: "background"
+    note: "Classical conditional length-5 bound for division chains of comaximal pairs in rings of S-integers with infinite unit group cited in MathOverflow question 390312."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete, self-contained, unconditional affirmative resolution of
+    MathOverflow question 390312 across all universe levels Type u for all n > 5,
+    together with a full strengthening covering every positive length n >= 1 and
+    achieving both at-most-n termination and strict exact length-n termination
+    (r_n = 0 and r_i != 0 for all 0 <= i < n) for every comaximal pair (a, b)
+    with b != 0.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing algebraic construction, non-shortening induction design, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 90 minutes end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 390312; formalized directly over 14 fine-grained Mathlib imports without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents discovered the universal chain-extension colimit and pole-order matrix block-collapse proof, wrote Mathoverflow390312.lean, and prepared paper/mathoverflow_390312.tex."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and comparator (zero sorry, zero decide tactic or native_decide, zero maxHeartbeats overrides, depending solely on propext, Classical.choice, and Quot.sound), verbatim fidelity audit against MathOverflow question 390312, and programmatic declaration-level alignment check against paper/mathoverflow_390312.tex."
+
+alignment:
+  namespace: "Mathoverflow390312"
+  statements:
+    - source: "Theorem 1.1 (paper/mathoverflow_390312.tex); affirmative resolution of MathOverflow 390312"
+      lean: "Mathoverflow390312.mathoverflow_390312"
+      module: "Mathoverflow390312"
+      status: "proved"
+      note: "Proves in every universe Type u that for every n > 5 there exists a commutative integral domain R in which every comaximal pair admits a division chain reaching zero in at most n steps while some comaximal pair admits no division chain reaching zero in fewer than n steps."
+    - source: "Theorem 1.2 (paper/mathoverflow_390312.tex); strict exact-length strengthening for all n >= 1"
+      lean: "Mathoverflow390312.mathoverflow_390312_all_pos"
+      module: "Mathoverflow390312"
+      status: "proved"
+      note: "Extends the existence theorem in every universe Type u to all integers n >= 1 and simultaneously establishes strict exact length-n termination (r_n = 0 and r_i != 0 for all 0 <= i < n) for every comaximal pair (a, b) with b != 0."
+
+acknowledgements: "Built with Lean 4 and Mathlib by the mathlib community. Problem statement sourced from MathOverflow question 390312, posed by Pace P. Nielsen."
